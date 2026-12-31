@@ -79,6 +79,8 @@ gcloud config set compute/zone ZONE
 gcloud services list --enabled
 gcloud compute images list --filter="family:debian"
 
+gcloud compute project-info describe --format="value(commonInstanceMetadata.items.google-compute-default-zone)"
+
 
 gcloud compute instances create cloudshell-vm --zone=ZONE --machine-type=e2-micro --image-family=debian-12 --image-project=debian-cloud
 gcloud compute instances list
